@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Matrículas Abertas — ELITE PRF ADMINISTRATIVO</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #0a0a0a;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: #ffffff;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      padding: 0 16px;
+    }
+
+    /* ===== Hero com imagem PRF ===== */
+    .hero {
+      width: 100%;
+      background:
+        linear-gradient(180deg, rgba(10,10,10,.25) 0%, rgba(10,10,10,.55) 55%, #0a0a0a 100%),
+        url("assets/hero.jpg") center 32% / cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      padding: 40px 16px 72px;
+      text-align: center;
+    }
+
+    .hero .logo-prf {
+      width: 96px;
+      max-width: 40%;
+      height: auto;
+      filter: drop-shadow(0 4px 12px rgba(0,0,0,.6));
+    }
+
+    .hero h1 {
+      font-size: 40px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      text-shadow: 0 4px 18px rgba(0,0,0,.75);
+      line-height: 1.15;
+    }
+
+    .hero .sub {
+      font-size: 17px;
+      color: #e5e7eb;
+      max-width: 560px;
+      text-shadow: 0 2px 10px rgba(0,0,0,.8);
+    }
+
+    .aviso-topo {
+      color: #f3f4f6;
+      font-size: 15px;
+      text-align: center;
+      background: rgba(16, 16, 16, .78);
+      border: 1px solid #3a3a3a;
+      border-radius: 999px;
+      padding: 10px 22px;
+      backdrop-filter: blur(4px);
+    }
+
+    /* Quando o vídeo da VSL for colado, remova o display:none e ajuste o texto do aviso-topo. */
+    .video-wrapper {
+      width: 100%;
+      display: none;
+    }
+
+    /* ===== Seção de matrícula (sempre visível) ===== */
+    .matricula {
+      display: flex;
+      width: 100%;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      margin-top: -28px;
+    }
+
+    .matricula h2 {
+      font-size: 26px;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: .3px;
+    }
+
+    .planos {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .planos.solo {
+      grid-template-columns: 1fr;
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    .plano {
+      background: #141414;
+      border: 1px solid #2a2a2a;
+      border-radius: 16px;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+      position: relative;
+    }
+
+    .plano.destaque {
+      border: 2px solid #22c55e;
+      background: #10190f;
+      box-shadow: 0 8px 32px rgba(34, 197, 94, .18);
+    }
+
+    .badge-popular {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      padding: 6px 18px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .plano .nome {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: .5px;
+      margin-top: 6px;
+    }
+
+    .plano .forma {
+      font-size: 14px;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .plano .preco {
+      font-size: 34px;
+      font-weight: 900;
+      line-height: 1.1;
+    }
+
+    .plano.destaque .preco { color: #22c55e; }
+
+    .preco .parcelas {
+      font-size: 20px;
+      font-weight: 700;
+      color: #9ca3af;
+      margin-right: 4px;
+    }
+
+    .plano .detalhe {
+      font-size: 14px;
+      color: #d1d5db;
+    }
+
+    .btn-matricula {
+      display: block;
+      width: 100%;
+      color: #ffffff;
+      text-decoration: none;
+      text-align: center;
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: .5px;
+      padding: 18px 20px;
+      border-radius: 12px;
+      margin-top: auto;
+    }
+
+    .btn-verde {
+      background: linear-gradient(180deg, #22c55e 0%, #15803d 100%);
+      box-shadow: 0 8px 24px rgba(34, 197, 94, .35);
+      animation: pulsar 1.8s ease-in-out infinite;
+    }
+
+    .btn-cinza {
+      background: #262626;
+      border: 1px solid #3f3f3f;
+    }
+
+    .btn-matricula:hover { filter: brightness(1.08); }
+
+    @keyframes pulsar {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    /* ===== Prova social ===== */
+    .prova {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      margin-top: 12px;
+    }
+
+    .prova h3 {
+      font-size: 22px;
+      font-weight: 800;
+      text-align: center;
+      letter-spacing: .3px;
+    }
+
+    .prova .sub {
+      font-size: 15px;
+      color: #9ca3af;
+      text-align: center;
+      max-width: 560px;
+      margin-top: -8px;
+    }
+
+    .prova-fotos {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .prova-fotos img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid #2a2a2a;
+      display: block;
+    }
+
+    .seguranca {
+      font-size: 13px;
+      color: #6b7280;
+      text-align: center;
+    }
+
+    @media (max-width: 640px) {
+      .planos { grid-template-columns: 1fr; }
+      .matricula h2 { font-size: 22px; }
+      .hero h1 { font-size: 30px; }
+      .hero { padding-bottom: 60px; }
+      .prova-fotos { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="hero">
+    <img class="logo-prf" src="assets/brasao-prf.png" alt="Brasão da Polícia Rodoviária Federal">
+    <h1>MATRÍCULAS ABERTAS<br>ELITE PRF ADMINISTRATIVO</h1>
+    <div class="sub">A mentoria completa que prepara você do zero até a aprovação no concurso administrativo da Polícia Rodoviária Federal</div>
+    <div class="aviso-topo">🚨 Escolha abaixo sua forma de matrícula</div>
+  </div>
+
+  <div class="container">
+
+    <!--
+      VÍDEO DA VSL (ainda não gravado):
+      1. Cole aqui dentro o embed do Vturb (vturb-smartplayer + script), como na página do TJ-AM.
+      2. Remova o display:none da classe .video-wrapper no CSS.
+      3. Troque o texto do .aviso-topo para: "▶ Assista ao vídeo e escolha abaixo sua forma de matrícula"
+    -->
+    <div class="video-wrapper"></div>
+
+    <div class="matricula" id="matricula">
+      <h2>Escolha sua forma de matrícula no ELITE PRF ADMINISTRATIVO</h2>
+
+      <div class="planos solo">
+        <div class="plano destaque">
+          <div class="badge-popular">⭐ MAIS POPULAR</div>
+          <div class="nome">ELITE PRF ADMINISTRATIVO</div>
+          <div class="forma">Cartão de crédito</div>
+          <div class="preco"><span class="parcelas">12x</span>R$ 119,76</div>
+          <div class="detalhe">A opção escolhida pela maioria dos aprovados — acesso liberado na hora</div>
+          <a class="btn-matricula btn-verde" href="https://hub.la/r/elite_prf_adm_anneia_cartao">QUERO ME MATRICULAR NO CARTÃO</a>
+        </div>
+
+        <!--
+          CARD BOLETO/PIX DESATIVADO em 10/08/2026: a oferta hub.la/r/elite_prf_adm_anneia_pix_boleto
+          está retornando "esgotada ou não disponível" na Hubla e o preço não pôde ser confirmado.
+          Para reativar: corrija a oferta na Hubla, confirme o preço, atualize abaixo e
+          remova a classe "solo" da div .planos acima.
+
+        <div class="plano">
+          <div class="nome">ELITE PRF ADMINISTRATIVO</div>
+          <div class="forma">Boleto ou Pix parcelado</div>
+          <div class="preco"><span class="parcelas">10x</span>R$ 0,00</div>
+          <div class="detalhe">Parcelado no boleto ou Pix, sem precisar de cartão</div>
+          <a class="btn-matricula btn-cinza" href="https://hub.la/r/elite_prf_adm_anneia_pix_boleto">MATRICULAR COM BOLETO / PIX</a>
+        </div>
+        -->
+      </div>
+
+      <div class="seguranca">🔒 Pagamento 100% seguro processado pela Hubla</div>
+    </div>
+
+    <div class="prova">
+      <h3>Você não vai estudar sozinho</h3>
+      <div class="sub">Milhares de alunos já passaram pela preparação do Prof. Fábio e da equipe Sou Concurseiro e Vou Passar</div>
+      <div class="prova-fotos">
+        <img src="assets/fabio-palco.jpg" alt="Prof. Fábio em evento presencial com auditório lotado de alunos">
+        <img src="assets/alunos-aprovados.jpg" alt="Alunos reunidos em frente à sede do Sou Concurseiro e Vou Passar">
+      </div>
+    </div>
+
+  </div>
+
+</body>
+</html>
